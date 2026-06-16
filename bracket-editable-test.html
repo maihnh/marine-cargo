@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letter of Credit Condition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fd;
+      --panel: #ffffff;
+      --text: #202b3f;
+      --label: #3d4c63;
+      --muted: #6d7a92;
+      --line: #d4dbe6;
+      --soft: #eef1f6;
+      --purple: #642ab3;
+      --purple-border: #b15dff;
+      --purple-soft: #fbf6ff;
+      --tooltip: #ffffff;
+      --tooltip-border: #e3e7eb;
+      --shadow: 0 15px 28px rgba(98, 58, 168, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Open Sans", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      padding: 32px 22px;
+    }
+
+    .page {
+      width: min(1470px, 100%);
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--purple);
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #303b50;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--panel);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 34px 30px 58px;
+    }
+
+    .field-group {
+      margin-bottom: 30px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 22px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--label);
+    }
+
+    .help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #9aa8bd;
+      border-radius: 50%;
+      color: #8190a7;
+      background: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: help;
+    }
+
+    .help::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      z-index: 10;
+      width: min(320px, 72vw);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--tooltip-border);
+      color: var(--text);
+      background: var(--tooltip);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      white-space: normal;
+      transform: translateX(-50%) translateY(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+    }
+
+    .help::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 5px);
+      z-index: 11;
+      width: 10px;
+      height: 10px;
+      border-right: 1px solid var(--tooltip-border);
+      border-bottom: 1px solid var(--tooltip-border);
+      background: var(--tooltip);
+      transform: translateX(-50%) translateY(4px) rotate(45deg);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+    }
+
+    .help:hover::after,
+    .help:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .help:hover::before,
+    .help:focus-visible::before {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) rotate(45deg);
+    }
+
+    .help:hover::after,
+    .help:focus-visible::after {
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .segmented {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-button {
+      min-width: 142px;
+      min-height: 38px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 8px 20px;
+      background: var(--soft);
+      color: #334057;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-button.active {
+      border-color: var(--purple-border);
+      color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .template-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      width: min(480px, 100%);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .template-row span {
+      flex: 1;
+    }
+
+    .link-button {
+      border: 0;
+      background: transparent;
+      color: var(--purple);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .select-like {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      width: min(444px, 100%);
+      min-height: 36px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .select-like strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .chevron {
+      width: 9px;
+      height: 9px;
+      border-right: 1.7px solid #68758b;
+      border-bottom: 1.7px solid #68758b;
+      transform: rotate(45deg);
+      margin-right: 10px;
+      margin-bottom: 6px;
+      flex: 0 0 auto;
+    }
+
+    .condition-label {
+      margin-top: 2px;
+      margin-bottom: 20px;
+    }
+
+    .mini-pill {
+      min-height: 22px;
+      padding: 4px 9px;
+      font-size: 11px;
+    }
+
+    .mini-pill.nonstandard {
+      color: #d65f00;
+      background: #fff4e8;
+    }
+
+    .standard-condition {
+      display: block;
+      font-size: 16px;
+      line-height: 2.6;
+    }
+
+    .standard-condition[hidden],
+    .nonstandard-condition[hidden] {
+      display: none;
+    }
+
+    .editable-bracket {
+      width: 184px;
+      min-width: 138px;
+      max-width: calc(100% - 24px);
+      margin: 0 7px;
+      padding: 3px 8px 5px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      color: #64718a;
+      background: transparent;
+      font: inherit;
+    }
+
+    .editable-bracket:focus {
+      border-bottom-color: var(--purple);
+      background: #fcf8ff;
+    }
+
+    .editable-bracket::placeholder {
+      color: #718099;
+      opacity: 1;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 14px;
+      color: var(--text);
+      background: #ffffff;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--purple-border);
+      box-shadow: 0 0 0 3px rgba(177, 93, 255, 0.12);
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 22px 14px;
+      }
+
+      .header {
+        align-items: flex-start;
+      }
+
+      .card {
+        padding: 24px 18px 36px;
+      }
+
+      .mode-button {
+        min-width: 0;
+        flex: 1 1 150px;
+      }
+
+      .template-row,
+      .select-like {
+        width: 100%;
+      }
+
+      .standard-condition {
+        line-height: 2;
+      }
+
+      .editable-bracket {
+        display: inline-block;
+        max-width: 100%;
+        margin: 6px 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="header">
+      <h1>Letter of Credit (L/C)</h1>
+    </div>
+
+    <section class="card" aria-label="Letter of Credit condition form">
+      <div class="field-group">
+        <div class="label-row">
+          <span>Which L/C condition mode would you like to use?</span>
+          <span
+            class="help"
+            tabindex="0"
+            aria-label="Choose Standard to use a predefined L/C condition template with limited edits. Choose Non-standard to enter or modify the L/C condition more freely."
+            data-tooltip="Choose Standard to use a predefined L/C condition template with limited edits. Choose Non-standard to enter or modify the L/C condition more freely."
+          >?</span>
+        </div>
+        <div class="segmented" role="group" aria-label="L/C condition mode">
+          <button class="mode-button active" type="button" data-mode="standard">Standard</button>
+          <button class="mode-button" type="button" data-mode="nonstandard">Non-standard</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">L/C Condition Template</div>
+        <div class="template-row">
+          <span>LC-STD-01 — Standard CIF Bank Endorsement</span>
+          <button class="link-button" type="button">Change</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">Name of Bank / Finance Company</div>
+        <div class="select-like" aria-label="Name of Bank / Finance Company">
+          <strong id="bank-name">Federal Savings Bank</strong>
+          <span class="chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="label-row condition-label">
+          <span>L/C Condition</span>
+          <span class="mini-pill" id="condition-mode-badge">Standard wording</span>
+          <span
+            class="help"
+            tabindex="0"
+            aria-label="Only the text inside brackets can be edited in Standard wording mode. To fully customize this condition, switch to Non-standard L/C condition mode."
+            data-tooltip="Only the text inside brackets can be edited in Standard wording mode. To fully customize this condition, switch to Non-standard L/C condition mode."
+          >?</span>
+        </div>
+
+        <div class="standard-condition" id="standard-condition">
+          Claims payable in
+          <input class="editable-bracket" type="text" name="discharge-port" aria-label="Discharge Port" placeholder="Discharge Port">
+          in the currency of the credit. Insured for CIF value plus 10%. Loss, if any, payable to the order of
+          <input class="editable-bracket" type="text" name="issuing-bank" aria-label="Issuing Bank" placeholder="Issuing Bank">
+          or its assigns. Institute Cargo Clauses (A), Institute War Clauses (Cargo), Institute Strikes Clauses (Cargo).
+        </div>
+
+        <div class="nonstandard-condition" id="nonstandard-condition" hidden>
+          <textarea aria-label="L/C Condition">Claims payable in [Discharge Port] in the currency of the credit. Insured for CIF value plus 10%. Loss, if any, payable to the order of [Issuing Bank] or its assigns. Institute Cargo Clauses (A), Institute War Clauses (Cargo), Institute Strikes Clauses (Cargo).</textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const modeButtons = document.querySelectorAll(".mode-button");
+    const conditionModeBadge = document.querySelector("#condition-mode-badge");
+    const standardCondition = document.querySelector("#standard-condition");
+    const nonstandardCondition = document.querySelector("#nonstandard-condition");
+    const editableInputs = document.querySelectorAll(".editable-bracket");
+
+    function resizeInput(input) {
+      const characterCount = Math.max(input.placeholder.length, input.value.length, 12);
+      input.style.width = `${characterCount + 1}ch`;
+    }
+
+    function setMode(mode) {
+      const isStandard = mode === "standard";
+
+      modeButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+      });
+
+      conditionModeBadge.textContent = isStandard ? "Standard wording" : "Non-standard wording";
+      conditionModeBadge.classList.toggle("nonstandard", !isStandard);
+      standardCondition.hidden = !isStandard;
+      nonstandardCondition.hidden = isStandard;
+    }
+
+    editableInputs.forEach((input) => {
+      resizeInput(input);
+      input.addEventListener("input", () => resizeInput(input));
+    });
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => setMode(button.dataset.mode));
+    });
+  </script>
+</body>
+</html>
